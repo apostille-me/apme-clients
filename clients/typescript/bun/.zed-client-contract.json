@@ -1,0 +1,10 @@
+{
+  "apiSurface": "clients/api-surface.json",
+  "apiSurfaceSha256": "48021b3271901fd85e6314945fe71482e0838e8f56760e1de53604c88f67776a",
+  "coordinate": "apostille-me/apme-clients",
+  "runtime": "bun",
+  "schemaId": "https://zpkg.tech/schemas/client-api.schema.json",
+  "schemaVersion": 1,
+  "target": "typescript-bun",
+  "zedTarget": "typescript-bun"
+}
