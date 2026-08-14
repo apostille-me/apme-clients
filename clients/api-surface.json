@@ -1,0 +1,343 @@
+{
+  "$schema": "./client-api.schema.json",
+  "package": {
+    "coordinate": "apostille-me/apme-clients",
+    "description": "Canonical polyglot API contract for apostille-me/apme-clients.",
+    "namespace": "Apme"
+  },
+  "schemaVersion": 1,
+  "symbols": [
+    {
+      "definition": {
+        "fields": [
+          {
+            "name": "baseUrl",
+            "readonly": true,
+            "type": {
+              "kind": "primitive",
+              "name": "string"
+            },
+            "visibility": "public"
+          },
+          {
+            "name": "bearerToken",
+            "readonly": true,
+            "type": {
+              "item": {
+                "kind": "primitive",
+                "name": "string"
+              },
+              "kind": "optional"
+            },
+            "visibility": "public"
+          }
+        ],
+        "kind": "object"
+      },
+      "description": "Portable client construction options.",
+      "kind": "type",
+      "name": "ApmeClientOptions",
+      "visibility": "public"
+    },
+    {
+      "definition": {
+        "fields": [
+          {
+            "name": "requestId",
+            "readonly": true,
+            "type": {
+              "kind": "primitive",
+              "name": "string"
+            },
+            "visibility": "private"
+          }
+        ],
+        "kind": "object"
+      },
+      "description": "Internal request correlation state.",
+      "kind": "type",
+      "name": "_ApmeRequestContext",
+      "visibility": "private"
+    },
+    {
+      "description": "Transport abstraction implemented by runtime adapters.",
+      "kind": "interface",
+      "methods": [
+        {
+          "async": true,
+          "name": "send",
+          "parameters": [
+            {
+              "name": "path",
+              "type": {
+                "kind": "primitive",
+                "name": "string"
+              }
+            },
+            {
+              "name": "body",
+              "type": {
+                "item": {
+                  "kind": "primitive",
+                  "name": "bytes"
+                },
+                "kind": "optional"
+              }
+            }
+          ],
+          "returns": {
+            "kind": "primitive",
+            "name": "bytes"
+          },
+          "static": false,
+          "throws": [
+            {
+              "kind": "named",
+              "name": "ApmeClientError"
+            }
+          ],
+          "visibility": "public"
+        }
+      ],
+      "name": "ApmeTransport",
+      "visibility": "public"
+    },
+    {
+      "description": "Internal telemetry sink.",
+      "kind": "interface",
+      "methods": [
+        {
+          "async": false,
+          "name": "record",
+          "parameters": [
+            {
+              "name": "event",
+              "type": {
+                "kind": "primitive",
+                "name": "string"
+              }
+            }
+          ],
+          "returns": {
+            "kind": "primitive",
+            "name": "void"
+          },
+          "static": false,
+          "throws": [],
+          "visibility": "private"
+        }
+      ],
+      "name": "_ApmeTelemetrySink",
+      "visibility": "private"
+    },
+    {
+      "definition": {
+        "kind": "enum",
+        "values": [
+          "InvalidConfiguration",
+          "TransportFailure",
+          "Unauthorized",
+          "UnexpectedResponse"
+        ]
+      },
+      "description": "Stable cross-runtime error categories.",
+      "kind": "type",
+      "name": "ApmeClientError",
+      "visibility": "public"
+    },
+    {
+      "constructors": [
+        {
+          "async": false,
+          "name": "new",
+          "parameters": [
+            {
+              "name": "options",
+              "type": {
+                "kind": "named",
+                "name": "ApmeClientOptions"
+              }
+            }
+          ],
+          "returns": {
+            "kind": "named",
+            "name": "ApmeClient"
+          },
+          "static": true,
+          "throws": [
+            {
+              "kind": "named",
+              "name": "ApmeClientError"
+            }
+          ],
+          "visibility": "public"
+        }
+      ],
+      "description": "Standard public client entry point.",
+      "fields": [
+        {
+          "name": "options",
+          "readonly": true,
+          "type": {
+            "kind": "named",
+            "name": "ApmeClientOptions"
+          },
+          "visibility": "private"
+        }
+      ],
+      "implements": [],
+      "kind": "class",
+      "methods": [
+        {
+          "async": true,
+          "name": "health",
+          "parameters": [],
+          "returns": {
+            "kind": "primitive",
+            "name": "boolean"
+          },
+          "static": false,
+          "throws": [
+            {
+              "kind": "named",
+              "name": "ApmeClientError"
+            }
+          ],
+          "visibility": "public"
+        },
+        {
+          "async": true,
+          "name": "_request",
+          "parameters": [
+            {
+              "name": "path",
+              "type": {
+                "kind": "primitive",
+                "name": "string"
+              }
+            },
+            {
+              "name": "context",
+              "type": {
+                "kind": "named",
+                "name": "_ApmeRequestContext"
+              }
+            }
+          ],
+          "returns": {
+            "kind": "primitive",
+            "name": "bytes"
+          },
+          "static": false,
+          "throws": [
+            {
+              "kind": "named",
+              "name": "ApmeClientError"
+            }
+          ],
+          "visibility": "private"
+        }
+      ],
+      "name": "ApmeClient",
+      "visibility": "public"
+    },
+    {
+      "constructors": [
+        {
+          "async": false,
+          "name": "new",
+          "parameters": [],
+          "returns": {
+            "kind": "named",
+            "name": "_ApmeRequestBuilder"
+          },
+          "static": true,
+          "throws": [],
+          "visibility": "private"
+        }
+      ],
+      "description": "Internal request builder.",
+      "fields": [],
+      "implements": [],
+      "kind": "class",
+      "methods": [
+        {
+          "async": false,
+          "name": "build",
+          "parameters": [
+            {
+              "name": "path",
+              "type": {
+                "kind": "primitive",
+                "name": "string"
+              }
+            }
+          ],
+          "returns": {
+            "kind": "primitive",
+            "name": "bytes"
+          },
+          "static": false,
+          "throws": [],
+          "visibility": "private"
+        }
+      ],
+      "name": "_ApmeRequestBuilder",
+      "visibility": "private"
+    },
+    {
+      "async": false,
+      "description": "Construct the standard client entry point.",
+      "kind": "function",
+      "name": "createApmeClient",
+      "parameters": [
+        {
+          "name": "options",
+          "type": {
+            "kind": "named",
+            "name": "ApmeClientOptions"
+          }
+        }
+      ],
+      "returns": {
+        "kind": "named",
+        "name": "ApmeClient"
+      },
+      "static": true,
+      "throws": [
+        {
+          "kind": "named",
+          "name": "ApmeClientError"
+        }
+      ],
+      "visibility": "public"
+    },
+    {
+      "async": false,
+      "description": "Normalize a base URL without network access.",
+      "kind": "function",
+      "name": "_normalizeApmeBaseUrl",
+      "parameters": [
+        {
+          "name": "baseUrl",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        }
+      ],
+      "returns": {
+        "kind": "primitive",
+        "name": "string"
+      },
+      "static": true,
+      "throws": [
+        {
+          "kind": "named",
+          "name": "ApmeClientError"
+        }
+      ],
+      "visibility": "private"
+    }
+  ]
+}
